@@ -3,6 +3,7 @@ from asteroidfield import AsteroidField
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_event, log_state
 from player import Player
+from shot import Shot
 import pygame
 import sys
 
@@ -29,6 +30,9 @@ def main():
 
     asteroidField = AsteroidField()
 
+    shots = pygame.sprite.Group()
+    Shot.containers = (drawable, shots, updatable)
+
     while True:
         log_state()
         for event in pygame.event.get():
@@ -45,6 +49,11 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
 
 
 if __name__ == "__main__":
